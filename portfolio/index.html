@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>作品一覧｜生成AIを使った個人開発</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1f2933; --sub:#5b6770;
+    --accent:#1d5fa8; --line:#dde2e7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 16px 56px}
+  h1{font-size:1.5rem; margin:0 0 8px}
+  .lead{color:var(--sub); margin:0 0 24px; font-size:.95rem}
+  .note{
+    background:#eef4fb; border-left:4px solid var(--accent);
+    padding:12px 16px; border-radius:4px; font-size:.9rem; margin-bottom:28px;
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
+    padding:18px 20px; margin-bottom:16px;
+  }
+  .card h2{font-size:1.1rem; margin:0 0 4px}
+  .tags{margin:0 0 8px}
+  .tag{
+    display:inline-block; font-size:.75rem; color:var(--sub);
+    border:1px solid var(--line); border-radius:999px; padding:0 10px; margin-right:6px;
+  }
+  .card p{margin:6px 0; font-size:.93rem}
+  .label{font-weight:bold; font-size:.85rem; color:var(--sub)}
+  .link{margin-top:10px}
+  .link a{
+    display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+    padding:6px 16px; border-radius:6px; font-size:.9rem;
+  }
+  .link a:hover{opacity:.85}
+  footer{color:var(--sub); font-size:.8rem; margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>作品一覧</h1>
+  <p class="lead">生成AIを使って個人で開発・運用しているツールです。コードはAIに生成させ、要件の整理・動作確認・運用の設計は自分で行っています。</p>
+
+  <div class="note">
+    いずれも業務外の個人開発です。公開情報のみを扱い、職場のデータや守秘情報は一切使っていません。
+  </div>
+
+  <!-- 1 -->
+  <section class="card">
+    <h2>ブログ（記事案の作成から投稿までの半自動化）</h2>
+    <div class="tags"><span class="tag">Claude Code</span><span class="tag">GitHub Pages</span><span class="tag">WordPress</span></div>
+    <p><span class="label">概要：</span>記事案をClaude Codeが作成し、私が内容を確認して承認した後に、GitHub PagesとWordPressの両方へ投稿します。</p>
+    <p><span class="label">工夫した点：</span>以前のnote運用では、記事の貼り付け作業に手間がかかっていました。そのため、投稿は承認後にのみ行う流れにして、人が確認する工程を残しています。</p>
+    <div class="link"><a href="https://sidenote3.wordpress.com/"
+    target="_blank" rel="noopener">ブログを見る</a></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <h2>お弁当注文フォーム</h2>
+    <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Slack Webhook</span></div>
+    <p><span class="label">概要：</span>注文フォームから申し込むと、Slackに通知が届く仕組みです。実際に自分で使ったことがあります。</p>
+    <p><span class="label">工夫した点：</span>申し込みの見落としを防ぐため、通知先を普段使うSlackにしました。</p>
+    <div class="link"><a href="https://yamac33.github.io/bentou/index.html" target="_blank" rel="noopener">フォームを見る</a></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <h2>ナレーション音声作成</h2>
+    <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Gemini API</span></div>
+    <p><span class="label">概要：</span>入力した文章から、Gemini APIでナレーション音声を作成します。</p>
+    <div class="link"><a href="https://script.google.com/macros/s/AKfycbxvnN2a6vUjTWPQFIHlB1qZUpRMbwUGwTTJk25W5U--B1yKW_vlnE7Fwi3DFL2qMfQ1/exec" target="_blank" rel="noopener">ツールを開く</a></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <h2>字幕メーカー</h2>
+    <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Gemini API</span></div>
+    <p><span class="label">概要：</span>音声ファイルから字幕を作り、字幕ファイル（SRT）として書き出します。</p>
+    <p><span class="label">工夫した点：</span>コスト、精度、速度の順に優先して構成を比較し、Gemini単体の構成にしました。誤字や原稿との違いが出たため、字幕の読み込みと直接編集の機能を追加しました。あわせて、原稿とSRTをAIに整えさせる運用にしています。</p>
+    <div class="link"><a href="https://script.google.com/macros/s/AKfycbx0bgQJp_6ObOhb1y_sZkVd1Dxqo9f7-n7aTJ_LmR1p8tEFcQ7XjYw_qD2t_OyyjgKtpA/exec" target="_blank" rel="noopener">ツールを開く</a></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card">
+    <h2>ショート動画メーカー</h2>
+    <div class="tags"><span class="tag">Google Apps Script</span></div>
+    <p><span class="label">概要：</span>〇〇（できること・使い方を1〜2文で記入）</p>
+    <div class="link"><a href="https://script.google.com/macros/s/AKfycbyU6n0-z8RgZiZo_7yUkldjB0fDOKayOS0DlzYbwMLKwi3efHCsGAN2mBMcVemA9JW7jQ/exec" target="_blank" rel="noopener">ツールを開く</a></div>
+  </section>
+
+  <footer>
+    ※ ツールは個人の学習・実験用です。動作が遅い場合や、予告なく停止している場合があります。
+  </footer>
+</div>
+</body>
+</html>
